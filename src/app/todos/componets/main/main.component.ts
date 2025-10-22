@@ -1,17 +1,24 @@
 import { Component, computed, inject } from '@angular/core';
-import { TodosComponent } from '../../todos.component';
 import { TodosService } from '../../services/todos.service';
 import { CommonModule } from '@angular/common';
 import { filterEnum } from '../../types/filter.enum';
+import { TodoComponent } from '../todo/todo.component';
 
 @Component({
   selector: 'app-main',
-  imports: [CommonModule],
+  imports: [CommonModule , TodoComponent],
   templateUrl: './main.component.html',
   styleUrl: './main.component.css'
 })
 export class MainComponent {
   todoService = inject(TodosService);
+  EditingId:string | null = null;
+  isAllTodoSelected = computed(()=>{
+    return this.todoService.todosSig().every((todo)=> todo.isCompleted);
+  });
+  notodosClass = computed(()=>{
+    return this.todoService.todosSig().length === 0;
+  })
 
    visibleTodos  = computed(()=>{
       const todos = this.todoService.todosSig();
@@ -24,4 +31,15 @@ export class MainComponent {
         return todos
       }
    })
+
+   setEditingId(editingId:string | null):void
+   {
+    this.EditingId = editingId
+   }
+
+   toggleAllTodos(event:Event)
+   {
+    const target = event.target as HTMLInputElement;
+    this.todoService.toggleAllTodos(target.checked);
+   }
 }

@@ -28,4 +28,23 @@ export class TodosService {
   {
     this.filterSig.set(filterName);
   }
+
+  changeTodoText(id:string , text:string)
+  {
+    this.todosSig.update((todos)=>todos.map((todo)=> todo.id == id ? {...todo , text} : todo));
+  }
+
+  removeTodo(id:string)
+  {
+    this.todosSig.update((todos)=>todos.filter((todo)=> todo.id !== id));
+  }
+  toggleTodo(id:string)
+  {
+    this.todosSig.update((todos)=>todos.map((todo)=> todo.id === id ? {...todo , isCompleted: !todo.isCompleted} : todo));
+  }
+
+  toggleAllTodos(isCompleted:boolean)
+  {
+    this.todosSig.update((todos)=> todos.map((todo)=> ({...todo , isCompleted})));
+  }
 }

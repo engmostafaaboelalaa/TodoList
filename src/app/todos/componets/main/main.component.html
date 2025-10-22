@@ -1,7 +1,7 @@
-<section class="main">
+<section class="main" [ngClass]="{hidden : notodosClass()}">
+    <input type="checkbox" id="toggle-all" class="toggle-all" [checked]="isAllTodoSelected()" (change)="toggleAllTodos($event)">
+    <label for="toggle-all">Mark All As Completed</label>
     <ul class="todo-list">
-        <div *ngFor="let todo of visibleTodos()">
-            {{todo.text}}
-        </div>
+        <app-todo *ngFor="let todo of visibleTodos()" [todo]="todo" [isEditing]="EditingId === todo.id" (setEditingId)="setEditingId($event)"></app-todo>
     </ul>
 </section>
