@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { TodosService } from '../../services/todos.service';
+import { FirebaseService } from '../../services/firebase.service';
 
 @Component({
   selector: 'app-header',
@@ -9,6 +10,7 @@ import { TodosService } from '../../services/todos.service';
 })
 export class HeaderComponent {
   TodoService = inject(TodosService)
+  todoFireBaseService = inject(FirebaseService);
   text:string = '';
 
   //this function to to get the text from the input
@@ -20,7 +22,12 @@ export class HeaderComponent {
   //this function to add todo to todosSig
   addTodo()
   {
-    this.TodoService.AddTodo(this.text);
-    this.text = "";
+    this.todoFireBaseService.addTodo(this.text).subscribe({
+      next:(todoId)=>{
+         this.TodoService.AddTodo(this.text , todoId);
+          this.text = "";
+      }
+    })
+    
   }
 }

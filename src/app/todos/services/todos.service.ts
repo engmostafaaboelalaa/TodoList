@@ -13,12 +13,12 @@ export class TodosService {
 
 
   //tghis function to add recored to todosSig array
-  AddTodo(text:string)
+  AddTodo(text:string , TodoId:string)
   {
     const newTodo:TodoInterface = {
       text:text,
       isCompleted:false,
-      id:Math.random().toString(16)
+      id:TodoId
     }
     this.todosSig.update((todos) => [...todos , newTodo]);
     console.log(this.todosSig());
@@ -29,9 +29,9 @@ export class TodosService {
     this.filterSig.set(filterName);
   }
 
-  changeTodoText(id:string , text:string)
+  changeTodoText(tododId:string , dataToUpdate:{text:string , isCompleted:boolean})
   {
-    this.todosSig.update((todos)=>todos.map((todo)=> todo.id == id ? {...todo , text} : todo));
+    this.todosSig.update((todos)=>todos.map((todo)=> todo.id == tododId ? {...todo , text : dataToUpdate.text} : todo));
   }
 
   removeTodo(id:string)

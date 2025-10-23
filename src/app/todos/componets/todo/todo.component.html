@@ -5,6 +5,6 @@
         <button class="destroy" type="button" (click)="removeTodo()"></button>
     </div>
     <ng-container *ngIf="isEditing">
-        <input class="edit" [value]="editingText" (keyup)="changeText($event)" (keyup.enter)="changeTodo()" #textInput>
+        <input class="edit" [value]="editingText" (keyup)="changeText($event)" (keyup.enter)="changeTodoText()" #textInput>
     </ng-container>
 </li>

@@ -2,6 +2,7 @@ import { Component, ElementRef, EventEmitter, inject, Input, OnChanges, OnInit, 
 import { TodoInterface } from '../../types/todo.interface';
 import { CommonModule, NgClass } from '@angular/common';
 import { TodosService } from '../../services/todos.service';
+import { FirebaseService } from '../../services/firebase.service';
 
 @Component({
   selector: 'app-todo',
@@ -16,6 +17,7 @@ export class TodoComponent implements OnInit , OnChanges{
   editingText:string = '';
   todoService = inject(TodosService);
   @ViewChild('textInput') textInput!:ElementRef;
+  todoFirbaseService = inject(FirebaseService);
 
 
   ngOnInit(): void {
@@ -33,11 +35,18 @@ export class TodoComponent implements OnInit , OnChanges{
     const value = (event.target  as HTMLInputElement).value;
     this.editingText = value
   }
-   changeTodo()
+   changeTodoText()
    {
-
-    this.todoService.changeTodoText(this.todo.id , this.editingText)
-     this.setEditingId.emit();
+     const dataToupdate = {text:this.editingText , isCompleted:this.todo.isCompleted};
+     this.todoFirbaseService.UpdateTodo(this.todo.id , dataToupdate).subscribe({
+      next:(res)=>{
+        this.todoService.changeTodoText(this.todo.id , dataToupdate)
+      },
+      error:(err)=>{
+        console.log(err);
+      }
+     })
+      this.setEditingId.emit(null);
    }
 
    setTodoInEditMode()
@@ -47,10 +56,25 @@ export class TodoComponent implements OnInit , OnChanges{
 
    removeTodo()
    {
-     this.todoService.removeTodo(this.todo.id);
+    this.todoFirbaseService.removeTodo(this.todo.id).subscribe({
+      next:(res)=>{
+        this.todoService.removeTodo(this.todo.id);
+      },
+      error:(err)=>{
+        console.log(err);
+      }
+    })
    }
    toggleTodo()
-   {
-     this.todoService.toggleTodo(this.todo.id);
+   { 
+    const dataToUpadate = {text:this.todo.text , isCompleted:!this.todo.isCompleted};
+    this.todoFirbaseService.UpdateTodo(this.todo.id , dataToUpadate).subscribe({
+      next:(res)=>{
+        this.todoService.toggleTodo(this.todo.id);
+      },
+      error:(err)=>{
+        console.log("Error Updating Data" , err)
+      }
+    })
    }
 }
